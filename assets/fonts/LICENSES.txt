@@ -1,0 +1,7 @@
+Fonts in this folder
+
+GitLabSans.woff2, GitLabMono.woff2: GitLab Sans and GitLab Mono (c) GitLab B.V., The Inter Project Authors and The JetBrains Mono Project Authors. SIL Open Font License 1.1. Source: https://gitlab-org.gitlab.io/frontend/fonts/ (linked from the i3 Brand Kit).
+
+texgyreheros-bold.woff2, texgyreheros-regular.woff2: TeX Gyre Heros (c) B. Jackowski and J.M. Nowacki on behalf of TeX users groups. GUST Font License. Source: https://ctan.org/pkg/tex-gyre-heros
+
+All four are subset to Latin and converted to WOFF2 (Nov 30 2026). Where Helvetica Neue is installed, the page uses it instead of Heros.

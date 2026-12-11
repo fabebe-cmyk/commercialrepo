@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Integrator AI Brief | i3 International</title>
+<meta name="description" content="What SIA and Bloomberg research says about AI in physical security, and what it means for integrators who want recurring revenue.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logos/site-icon-300x300.png">
+<style>
+@font-face{font-family:"i3 Display";font-weight:700;font-display:swap;src:local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),url(assets/fonts/texgyreheros-bold.woff2) format("woff2")}
+@font-face{font-family:"GitLab Sans";font-weight:100 900;font-display:swap;src:url(assets/fonts/GitLabSans.woff2) format("woff2")}
+@font-face{font-family:"GitLab Mono";font-weight:100 800;font-display:swap;src:url(assets/fonts/GitLabMono.woff2) format("woff2")}
+:root{--grad:linear-gradient(90deg,#155A99 0%,#7A3C85 52%,#DF1E71 100%);--display:"i3 Display","Helvetica Neue",Helvetica,Arial,sans-serif;--blue:#00588F;--navy:#002447;--pink:#DF1E71;--green:#00A661;--yellow:#FFC107;--paper:#F4F7FA;--mist:#E6EEF5;--ink:#002447;--ink2:#3B5670;--line:rgba(0,36,71,.14);--sans:"GitLab Sans","Helvetica Neue",Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:var(--display);font-weight:700}
+::selection{background:var(--pink);color:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.page{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(20px,5vw,48px) 64px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;border-bottom:3px solid var(--navy)}
+.top img{width:140px;height:60px}
+.top .tools{display:flex;gap:10px}
+.tbtn{font:700 14px var(--sans);min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tbtn.p{background:var(--navy);color:#fff}
+.kicker{margin-top:34px;font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.06;letter-spacing:-.025em;margin-top:10px}
+.dek{font-size:20px;color:var(--ink2);margin-top:14px}
+.date{font-size:14px;color:#566C82;margin-top:12px}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;letter-spacing:-.02em;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
+h2 .n{display:inline-block;min-width:44px;color:var(--blue)}
+h3{font-size:19px;line-height:1.25;margin-top:22px}
+p{margin-top:12px}
+.lead{font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.stat{padding:18px;border-radius:14px;background:var(--mist)}
+.stat b{display:block;font-size:34px;line-height:1;letter-spacing:-.02em;color:var(--blue)}
+.stat span{display:block;font-size:14.5px;color:var(--ink2);margin-top:8px}
+.stat small{display:block;font-size:12px;color:#566C82;margin-top:8px}
+.trend{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.trend .num{font:800 22px var(--sans);color:var(--blue)}
+.trend h3{margin-top:0}
+.trend p{margin-top:4px;font-size:16px;color:var(--ink2)}
+.trend .you{margin-top:8px;font-size:15.5px;color:var(--ink)}
+.trend .you b{color:var(--blue)}
+.moves{counter-reset:m;list-style:none;margin-top:16px;display:grid;gap:14px}
+.moves li{counter-increment:m;position:relative;padding:16px 16px 16px 60px;border-radius:14px;background:var(--paper)}
+.moves li::before{content:counter(m);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.moves b{display:block}
+.moves span{font-size:16px;color:var(--ink2)}
+.cta{margin-top:40px;padding:26px;border-radius:18px;background:var(--navy);color:#fff}
+.cta h2{margin:0;padding:0;border:0;color:#fff}
+.cta p{color:rgba(255,255,255,.8)}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.cta a.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--grad);color:#fff;font-weight:650;text-decoration:none}
+.cta a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.sources{margin-top:36px;font-size:13.5px;color:var(--ink2)}
+.sources ol{padding-left:20px;display:grid;gap:6px;margin-top:8px}
+.fine{font-size:12.5px;color:#566C82;margin-top:18px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.top .tools{display:none}}
+@media print{
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0}
+  .top .tools{display:none}
+  h2{break-after:avoid}
+  .trend,.stat,.moves li{break-inside:avoid}
+  .cta{background:#fff;color:#000;border:2px solid var(--navy)}
+  .cta p,.cta h2{color:#000}
+  .cta .row{display:none}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<article class="page">
+  <div class="top">
+    <a href="index.html" aria-label="i3 International, back to the integrator page"><img src="assets/logos/i3-logo-primary-blue.svg" alt="i3 International" width="140" height="60"></a>
+    <div class="tools"><button class="tbtn p" onclick="window.print()">Print or save as PDF</button><a class="tbtn" href="index.html">Back to the page</a></div>
+  </div>
+  <p class="kicker">i3 International &middot; Integrator AI Brief</p>
+  <h1>AI and your business: what SIA and Bloomberg research means for integrators</h1>
+  <p class="dek">A plain-English summary of the latest industry research, with five moves you can make in the next 12 months.</p>
+  <p class="date">November 2026 edition. Covers SIA's 2026 Security Megatrends; SIA publishes the next edition in December.</p>
+
+  <h2><span class="n">01</span>The short version</h2>
+  <p class="lead">The security industry is healthy and growing, costs are rising, and AI is moving into every layer of what you sell. The research agrees on where the value goes next: to integrators who sell customer outcomes and get paid for them over time. Integrators who sell hardware by the box will feel the price pressure first.</p>
+  <div class="stats">
+    <div class="stat"><b>$70B</b><span>Projected global physical security equipment market in 2026, up from $60.1B in 2024.</span><small>SIA, ASIS and Omdia [1]</small></div>
+    <div class="stat"><b>77%</b><span>of SIA Security Market Index respondents reported a negative impact from tariffs, conflicts and rising prices (May to June 2026).</span><small>SIA [2]</small></div>
+    <div class="stat"><b>$2.3T</b><span>Bloomberg Intelligence's forecast for the generative AI market by 2032, about 22% of tech spending.</span><small>Bloomberg Intelligence [3]</small></div>
+  </div>
+  <p>Business is still good for most of the industry. In SIA's September to October 2026 Security Market Index, 83% of respondents rated their business positively and 72% expected conditions to improve [4]. The squeeze is on margin. Omdia, as reported in August 2026, expects much of video surveillance's 2026 growth to come from component price inflation, while software's share rises with paid AI analytics and cloud-hosted video [5].</p>
+
+  <h2><span class="n">02</span>SIA's ten Megatrends, and what each means for you</h2>
+  <p>The Security Industry Association publishes its Megatrends each December from member research and industry input [6]. Here is each trend in our words, with our take on what it means for an integrator.</p>
+  <div class="trend"><span class="num">1</span><div><h3>AI reshapes security software</h3><p>AI is the biggest disruptor, and AI agents may take over functions that used to be built into security products.</p><p class="you"><b>For you:</b> customers will judge systems on what the AI does for them. Learn to show that, in their terms.</p></div></div>
+  <div class="trend"><span class="num">2</span><div><h3>The hardware layer is reinvented</h3><p>Cameras and devices carry more built-in software and AI analytics, and must supply richer data.</p><p class="you"><b>For you:</b> every camera you install is now a platform for analytics you can sell after the install.</p></div></div>
+  <div class="trend"><span class="num">3</span><div><h3>Security loses its boundaries</h3><p>Security now spans building systems, IT and operations, and buyers want value across the whole business.</p><p class="you"><b>For you:</b> talk to operations and finance as well as security. Operational results widen the budget you can win.</p></div></div>
+  <div class="trend"><span class="num">4</span><div><h3>The value chain replaces the channel model</h3><p>The industry is moving from selling transactions toward delivering customer outcomes.</p><p class="you"><b>For you:</b> this is the trend to build your business plan around. Price outcomes, report on them, and renew on them.</p></div></div>
+  <div class="trend"><span class="num">5</span><div><h3>Security automates</h3><p>AI shifts security from detecting incidents toward preventing them, supporting the people who run it.</p><p class="you"><b>For you:</b> position AI as help for your customer's team. Buyers trust tools that keep a person in the loop.</p></div></div>
+  <div class="trend"><span class="num">6</span><div><h3>End-to-end solutions</h3><p>SIA expects integrators to need at least one complete, end-to-end offering.</p><p class="you"><b>For you:</b> pick a platform that covers video, analytics and cloud management, and package it as your offer.</p></div></div>
+  <div class="trend"><span class="num">7</span><div><h3>One security experience</h3><p>Video, access control and intrusion come together on one platform, and the combined data feeds AI.</p><p class="you"><b>For you:</b> fewer separate systems means fewer reasons for a customer to bring in another integrator.</p></div></div>
+  <div class="trend"><span class="num">8</span><div><h3>Monitoring is automated</h3><p>SIA expects monitoring centres to be disrupted and increasingly automated.</p><p class="you"><b>For you:</b> if you sell monitoring, plan how AI changes your cost and your offer before a competitor does.</p></div></div>
+  <div class="trend"><span class="num">9</span><div><h3>Security stops being undervalued</h3><p>Return on security becomes the measure, and the industry is urged to stop giving value away for free.</p><p class="you"><b>For you:</b> charge for the analytics, reviews and reports you may be giving away today, and show the return.</p></div></div>
+  <div class="trend"><span class="num">10</span><div><h3>Refresh cycles speed up</h3><p>Ten-year system lifecycles are giving way to faster refreshes, driven by cyber risk and AI at the edge.</p><p class="you"><b>For you:</b> more frequent refreshes mean more chances to move customers onto an AI offer.</p></div></div>
+
+  <h2><span class="n">03</span>What Bloomberg is watching</h2>
+  <h3>AI spending keeps climbing</h3>
+  <p>In June 2026, Bloomberg Intelligence raised its generative AI market forecast to $2.3 trillion by 2032, from $1.8 trillion, as AI agents spread and infrastructure demand grows [3]. Your customers are hearing about AI everywhere, and they will ask what it can do with their cameras.</p>
+  <h3>AI is moving onto devices</h3>
+  <p>In one scenario in its 2025 generative AI outlook, Bloomberg Intelligence sees the market for AI chips on devices reaching up to 3.37 times the size of the cloud AI chip market by the end of 2032 [7]. That lines up with SIA's view that the hardware layer is being reinvented around built-in analytics.</p>
+  <h3>Pricing moves toward outcomes</h3>
+  <p>Bloomberg Intelligence's April 2026 work on AI agents describes software pricing shifting from per-seat subscriptions toward usage and outcome-based models [8]. Buyers who pay that way for software will start to expect it from security providers too.</p>
+  <h3>Physical AI reaches buildings, and so does scrutiny</h3>
+  <p>Bloomberg News reported in January 2026 that Honeywell sees a growing market for physical AI in buildings [9]. In August 2026, Bloomberg Law covered public and lawmaker scrutiny of a large camera network [10]. The lesson for integrators: AI sells, and so does handling privacy well.</p>
+
+  <h2><span class="n">04</span>Five moves for the next 12 months</h2>
+  <ol class="moves">
+    <li><b>Package one AI offer with a monthly price.</b><span>Pick the problem your customers raise most and sell the analytics and reviews as a service. Recurring revenue is already a large share of many security businesses: in Security Sales &amp; Integration's 2023 survey, nearly 40% of respondents' revenue was recurring [11].</span></li>
+    <li><b>Turn every refresh and service call into an AI conversation.</b><span>With refresh cycles shortening and devices carrying more analytics, each visit is a chance to show what AI would find on that site.</span></li>
+    <li><b>Lead with the customer's problem.</b><span>Open with shrink at the register, a blocked exit or slow service. A quote built around the customer's problem is harder to compare line by line.</span></li>
+    <li><b>Hold a results review every month or quarter.</b><span>Show what was flagged and what the customer did about it. That is return on security in practice, and it is what gets renewed.</span></li>
+    <li><b>Make privacy and cybersecurity part of the pitch.</b><span>SIA's AI policy calls for AI that is human-centric, ethical and trustworthy [12]. Walk customers through a security and privacy self-assessment and you become the advisor they trust.</span></li>
+  </ol>
+
+  <h2><span class="n">05</span>Where i3 fits</h2>
+  <p>i3 International has delivered video solutions for over 35 years. i3 builds AI video analytics for retail and commercial operators, including POS Integration with Exception Based Reporting (i3Ai Smart-ER), People Counting, Heat Mapping, the Velocity Drive-thru Timer, i3Ai Compliance and Safety Management, i3Ai Obstruction Detection and Alert Center. i3Host, the cloud platform for managing i3 applications, is SOC 2 Type 2 compliant. Partners get semi- or fully funded proofs of concept, co-branded marketing, dedicated sales support and certifications through the i3 Partner Program.</p>
+  <p>Two free tools help you put this brief to work: the AI readiness assessment, which scores where your business stands, and the i3 Business Security Self-Assessment, which you can walk through with your customers.</p>
+
+  <div class="cta">
+    <h2>See where your business stands</h2>
+    <p>Take the 3-minute AI readiness assessment for a score out of 100 and practical next steps. Or call the i3 partner team at 1.866.840.0004.</p>
+    <div class="row"><a class="btn" href="survey.html?s=ai">Discover Your AI Readiness Score</a><a class="btn ghost" href="tel:+18668400004">Call 1.866.840.0004</a></div>
+  </div>
+
+  <div class="sources">
+    <b>Sources</b>
+    <ol>
+      <li>SIA, ASIS International and Omdia, Complexities in the Global Security Market: 2024 Through 2026, Feb 2024. https://www.securityindustry.org/report/complexities-in-the-global-security-market-2024-through-2026/</li>
+      <li>SIA, Security Market Index, May to June 2026. https://www.securityindustry.org/wp-content/uploads/2026/06/SIA-SMI-May-June-2026.pdf</li>
+      <li>Bloomberg Intelligence press release, Jun 4, 2026. https://www.bloomberg.com/company/press/generative-ai-market-poised-to-reach-2-3-trillion-by-2032-as-agentic-systems-proliferate-and-infrastructure-demand-surges-according-to-bloomberg-intelligence/</li>
+      <li>SIA Security Market Index, September to October 2026, as reported by SecurityInfoWatch, Oct 13, 2026. https://www.securityinfowatch.com/industry-news/news/55411671/security-industry-association-sia-sia-index-shows-resilience-amid-economic-uncertainty</li>
+      <li>Omdia video surveillance market data, as reported by ICT Business, Aug 8, 2026. https://www.ictbusiness.biz/analysis/video-surveillance-market-grew-43-percent-in-2025</li>
+      <li>SIA, 2026 Security Megatrends, Dec 18, 2025. https://www.securityindustry.org/2025/12/18/security-industry-association-announces-the-2026-security-megatrends/</li>
+      <li>Bloomberg Intelligence, Generative AI Deep Dive, Mar 2025. https://assets.bbhub.io/professional/sites/41/Bloomberg-Intelligence-Gen-AI-Deep-Dive-2025.pdf</li>
+      <li>Bloomberg Intelligence, Agentic AI Deep Dive, Apr 2026. https://assets.bbhub.io/professional/sites/41/Bloomberg-Intelligence-Agentic-AI-Deep-Dive.pdf</li>
+      <li>Bloomberg News, "Honeywell Sees Growing Market for Physical AI Use in Buildings," Jan 27, 2026. https://news.bloomberglaw.com/artificial-intelligence/honeywell-sees-growing-market-for-physical-ai-use-in-buildings</li>
+      <li>Bloomberg Law, camera network surveillance explainer, Aug 18, 2026. https://news.bloomberglaw.com/privacy-and-data-security/how-a-camera-network-sparked-a-surveillance-backlash-explainer</li>
+      <li>Security Sales &amp; Integration, Recurring Revenue Deep Dive, Jul 31, 2023. https://www.securitysales.com/news/recurring-revenue-deep-dive-2023/152812/</li>
+      <li>SIA, Artificial Intelligence policy priorities. https://www.securityindustry.org/advocacy/policy-priorities/artificial-intelligence/</li>
+    </ol>
+    <p class="fine">This brief is i3 International's summary and commentary on public research. Findings are paraphrased; read the original reports for full context. i3 is not affiliated with the Security Industry Association, Bloomberg, Omdia or Security Sales &amp; Integration, and none of them endorses this brief. &copy; i3 International Inc.</p>
+  </div>
+</article>
+</body>
+</html>
