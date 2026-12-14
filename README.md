@@ -1,5 +1,14 @@
 # i3 integrator landing page: 2027 growth redesign (Nov 28 2026), brand-kit rebuild (Nov 30 2026)
 
+> **Dec 14 2026: this folder is now the commercial page only** (58 files, under GitHub's 100-file upload limit).
+> The retail page (`index.html`), its clips, customer logos and unused files were removed from here. A full copy of the
+> folder as it was before, retail page included, is in `../i3-integrator-landing-retail-archive/`. The retail sections
+> below describe that archived page.
+>
+> **The commercial page is now `index.html`** (renamed from `commercial.html` on Dec 14), so it opens at the site's main
+> address. `survey.html` and `brief.html` link back to it. To rebuild it, run the assembler with the archived retail
+> `index.html` as the source and this folder's `index.html` as the output.
+
 This is the landing page for security, POS, network and managed service integrators. It was rebuilt
 from Andrew's brief, *Integrator landing page: 2027 growth strategy* (call with Andrew Ezechiels,
 Nov 27 2026). The page now sells business growth, not products. Its first action is the AI
@@ -40,8 +49,7 @@ nothing loops. If the GSAP CDN fails, the page is complete and static. anime.js 
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page: inline CSS and JS, plus GSAP 3.13 (with ScrollTrigger) from a CDN for motion. |
-| `commercial.html` | (Dec 11) The same program pitched to integrators who serve commercial properties. See "Commercial integrator page" below. |
+| `index.html` | (Dec 14) The commercial integrator page, formerly `commercial.html`. See "Commercial integrator page" below. Inline CSS and JS, plus GSAP 3.13 (with ScrollTrigger) from a CDN for motion. The retail landing page that used this name is in the archive folder. |
 | `survey.html` | The AI readiness assessment and the two security self-assessments, chosen with `?s=` (see below). |
 | `brief.html` | The gated lead magnet: i3's integrator trend brief (SIA and Bloomberg sources). |
 | `assets/` | Logos, customer logos, the two assessment workbooks, plus (Nov 30) `fonts/`, `brand/` (brand tone icons from the brand kit, i3 solution icons and badges from i3international.com), `media/` (hero and industry clips and stills) and `video/` (the two ISC West interviews). |
@@ -116,7 +124,7 @@ marketing supplied on Nov 30, 128 kbps (470 KB), with short fades and no metadat
 only when someone starts typing the code, so it adds nothing to page load. Settings are at the
 top of the easter egg block in the script (`EGG`, `EGG_WINDOW`, `EGG_PLAY`, `EGG_VOLUME`).
 
-## Commercial integrator page (`commercial.html`, Dec 11 2026)
+## Commercial integrator page (`index.html`, formerly `commercial.html`, Dec 11 2026)
 
 This page sells the same partner program to integrators whose customers run offices, warehouses,
 multi-tenant buildings and property portfolios. It shares the retail page's look, headline, readiness
@@ -125,12 +133,15 @@ Canva decks, *i3 Vision Commercial* (Basic, Midsize and Enterprise). Retail exam
 were rewritten rather than copied, and the deck's retail customer stories and logos are left out.
 Facts from the deck's "i3 at a glance" slide stand in for them.
 
+**Commercial only (Dec 11, marketing's call):** the page has no retail footage, retail wording or links
+to the retail page. Every camera view shows an office, warehouse, building entrance or parking lot.
+
 | # | Section | Anchor | Notes |
 |---|---|---|---|
-| 1 | Hero | `#top` | Same headline. Commercial lede, and a "See the retail program" link under the buttons. The camera wall shows a lobby entrance, loading dock, storage room and parking lot. |
+| 1 | Hero | `#top` | Same headline and commercial lede. The camera wall shows four commercial cameras: a side entrance (talk-down clip), a back door (blocked exit still), a warehouse (unusual route still) and a parking lot at night (clip). Two tiles are stills, so the wall code only loops tiles that hold a video. |
 | 2 | Property scale | `#reality` | Tabs for One property, Multiple properties and A portfolio, taken from the Basic, Midsize and Enterprise decks. Each tab has the deck's challenge line, four products to lead with, and a rollout grid (labelled as an illustration) that lights one pilot dot pink and then the rollout blue: 1 to 12 areas, 1 to 30 sites, 1 to 120 properties. |
 | 3 | Signal routing | `#signals` | The deck's five data layers (video, access, alarm, IoT, operational data) run through the intelligence layer (See, Understand, Alert, Act) to Alert Center's four responses (Team, SOC, Monitoring, Escalation). Five example events play once when the section is first on screen and end on the monitoring-center example. Visitors can pick an event themselves. Labelled as an illustration. |
-| 4 | Seven ways to create value | `#solutions` | The deck's seven value areas as tabs, with products from the deck. Media comes from i3 demo footage and deck screenshots. On phones the tabs scroll sideways: the chosen tab slides to the middle, and an edge fades only on the side that has more tabs. |
+| 4 | Seven ways to create value | `#solutions` | The deck's seven value areas as tabs, with products from the deck. Media comes from deck camera views and screenshots and from photos on i3international.com. On phones the tabs scroll sideways: the chosen tab slides to the middle, and an edge fades only on the side that has more tabs. |
 | 5 | Integrator videos | `#integrators` | The same two ISC West interviews. The two "coming soon" slots are commercial topics. |
 | 6 | Revenue calculator | `#revenue` | Properties × adoption × monthly revenue per property. Defaults: 40 × 100% × $75 = $36,000 a year. |
 | 7 | Pilot | `#pilot` | The deck's Select, Connect, Measure, Scale steps, then two cards: flexible payment (from the deck) and how i3 backs a pilot. |
@@ -138,22 +149,24 @@ Facts from the deck's "i3 at a glance" slide stand in for them.
 | 9 | Resources + FAQ | `#resources` | Same tools as retail. The FAQ covers existing cameras and access control, monitoring-center alerts and commercial pilots. |
 | 10 | Final assessment + form | `#contact` | Same form and options as retail, so HubSpot needs no new option. |
 
-- **Readiness links** open `survey.html?s=ai&ind=commercial`, which pre-ticks the commercial industry.
-- **Tracking:** every `dataLayer` event on this page carries `program:'commercial'`, so one GTM setup serves both pages. New events: `scale_select`, `solution_select`, `signal_route` and `program_switch` (a click between the two pages; `index.html` sends it too).
-- **New media** in `assets/media/`. Each `.json` sidecar and the embedded image note record where the file came from.
-  - `clip-blocked-exit.mp4` and `.jpg`: cut from i3's own `i3ai-obstruction-detection` video, 5.2 seconds, 640×360, no audio, 49 KB.
-  - Seven `deck-*.webp` crops of product screens and camera views from the Enterprise deck (Canva design DAHYGBuNulQ):
-    - talk-down zone
-    - loitering
-    - trajectory
-    - Alarms & Search (cropped to the app view only: the deck screenshot showed a browser address bar with a customer account key, which is cut out), and a zoomed view of it
-    - Alert Center
-    - encrypted video transfer
-- **Retail page changes:** the Commercial industry tab and the footer now link to this page. Nothing else on `index.html` changed.
+- **Readiness links** open `survey.html?s=ai&ind=commercial&from=commercial`, which pre-ticks the commercial industry. The security check links add `&from=commercial` too.
+- **`from=commercial` in `survey.html`:** the logo, "Back to the integrator page" and the revenue-calculator tip link to the commercial page (`index.html` since Dec 14; the survey in this folder now does this by default); question P07 reads "Inventory and asset control" (receiving, shipping, stored equipment) instead of "Retail loss and inventory"; survey events carry `program:'commercial'`. Without the parameter the survey behaves exactly as before, so the retail page is unaffected.
+- **Tracking:** every `dataLayer` event on this page carries `program:'commercial'`, so one GTM setup serves both pages. New events: `scale_select`, `solution_select`, `signal_route` and `program_switch` (sent by `index.html` when a visitor clicks through to this page; this page has no link back).
+- **Media used by this page** (all in `assets/media/`; each `.json` sidecar or embedded image note records where the file came from):
+  - Hero clips, cut from the Enterprise deck's own videos (Canva design DAHYGBuNulQ), 960×540, 30 fps, no audio:
+    - `cm-side-entrance.mp4` + `.jpg` (10 s, 591 KB): the Audio Talk-down video. A person crosses the zone, the alarm shows and the talk-down plays.
+    - `cm-parking-lot.mp4` + `.jpg` (4.9 s, 96 KB): the camera view only from the Alarms & Search recording, without the camera list, address bar or site name.
+  - Deck crops: `deck-talkdown.webp` (One property), `deck-alarms-search.webp` (Multiple properties; cropped to the app view only, because the deck screenshot showed a browser address bar with a customer account key), `deck-trajectory.webp` (Operations), `deck-search-zoom.webp` (Asset protection), `deck-loitering.webp` (Response) and `cm-warehouse.webp` (hero, the centre of the trajectory fisheye).
+  - Photos and screens from i3international.com: `still-commercial-cms.webp` (A portfolio), `still-industrial-blocked-exit.webp` (hero + Safety), `site-soc-operator.webp` (Security), `site-alert-phone.webp` (Alert + monitoring) and `site-evt.webp` (Data + privacy: the CMS encrypted video transfer screen with office and parking-lot cameras).
+- **Retail media this page no longer uses** (the retail page still uses them, so keep the files): `clip-people-count`, `clip-fall`, `clip-loitering`, `ind-loitering`, `clip-blocked-exit`, `deck-alert-center.webp` and `deck-incident.webp`.
+- **Retail page changes:** the Commercial industry tab and the footer link to this page. Nothing else on `index.html` changed. This page does not link back to the retail page.
 - **Left out of the deck on purpose:**
   - the sensor slide, which shows a school stairwell;
   - the LPR screenshot, whose store labels name a retail store;
+  - the i3Ai Sentry (facial matching) video, filmed in store aisles;
+  - the thermal video, which looks like a restaurant griddle;
   - the 98% people-counting accuracy figure, which has no source we can cite.
+- **Worth knowing:** the deck's camera list for the Alarms & Search recording names a store site, so the night parking-lot footage (`cm-parking-lot`, `deck-alarms-search`, `deck-search-zoom`) was probably filmed in a store's lot. Nothing retail is visible in the crops. The deck copy itself still has retail words on some slides ("store", "POS", "grab-and-run").
 
 ## The AI readiness assessment (`survey.html?s=ai`)
 
@@ -275,7 +288,7 @@ is connected.
 - [ ] Final production URL (`index.html` uses `https://www.i3international.com/integrators/` as a placeholder canonical).
 - [ ] Workbooks: both `.docx` files are marked "Draft for publication review" and need content, security, privacy and legal sign-off.
 - [ ] Accessibility pass with a screen reader, plus a Lighthouse run on the production host.
-- [ ] **Commercial page:** final URL (`commercial.html` uses `https://www.i3international.com/integrators/commercial/` as a placeholder canonical).
+- [ ] **Commercial page:** final URL (`index.html` uses `https://www.i3international.com/integrators/commercial/` as a placeholder canonical).
 - [ ] **Commercial page:** sales to confirm the deck facts used as proof: 35+ years founder-owned; profitable with no outside investment; 3,000+ sites and 140K IP cameras.
 - [ ] **Commercial page:** confirm the payment and financing wording, and that Alert Center routes to third-party monitoring centers as described.
 - [ ] **Commercial page:** commercial customer stories or logos, and a commercial integrator interview, once approved.
@@ -303,4 +316,4 @@ is connected.
 python -m http.server 8095
 ```
 
-Run that from this folder, then open http://localhost:8095/ (retail) or http://localhost:8095/commercial.html.
+Run that from this folder, then open http://localhost:8095/ (the commercial page; the retail page is in the archive folder).

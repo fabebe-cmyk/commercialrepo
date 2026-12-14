@@ -182,6 +182,13 @@ table.counts thead th{font-size:12px;letter-spacing:.08em;text-transform:upperca
 (function(){
 'use strict';
 
+/* ---------- commercial only (Dec 14): this folder serves the commercial page as index.html, so the
+   back links and the revenue tip go to index.html, question P07 is worded for commercial properties
+   and survey events carry program:'commercial'. The ?from=commercial links still work. The retail
+   version of this survey is in i3-integrator-landing-retail-archive/. ---------- */
+var FROM_COMMERCIAL = true;
+var HOME = 'index.html';
+
 /* ---------- CONFIG: fill these in before launch ---------- */
 var CONFIG = {
   // HubSpot form that receives AI readiness results. Empty formGuid = prototype mode, nothing is sent.
@@ -259,7 +266,7 @@ var BARRIER_CAT = { 'Finding qualified leads':'leads', 'Sales team knowledge of 
    "in development" and never promised as available. */
 var RECS = {
   adoption:  { t:'Package one AI offer', p:'Start with one AI service for the industry you serve most. i3’s semi- or fully funded proofs of concept let a customer see results before they commit.' },
-  recurring: { t:'Sell the service, not just the install', p:'Bundle i3Ai Cloud, i3Host or the Smart Subscription Package into a monthly plan. Use the revenue calculator on the partner page to set a target.', link:['index.html#revenue','Open the revenue calculator'] },
+  recurring: { t:'Sell the service, not just the install', p:'Bundle i3Ai Cloud, i3Host or the Smart Subscription Package into a monthly plan. Use the revenue calculator on the partner page to set a target.', link:[HOME + '#revenue','Open the revenue calculator'] },
   leads:     { t:'Build a steady lead flow', p:'Use i3’s co-branded campaigns, webinars and events today.', dev:'Vision AI prospect research and lead generation' },
   sales:     { t:'Get your sales team AI ready', p:'Partner certifications, online training and demo kits help salespeople show results without an engineer.', dev:'Vision AI sales coaching' },
   tech:      { t:'Strengthen deployment and support', p:'Use i3 technical support, documentation and training. i3 Concierge Services adds remote configuration and daily system monitoring.' }
@@ -297,6 +304,7 @@ var SEC = [
   ['C09','cyber','Operational security and response','Are logging, alert triage, incident escalation, breach notification and evidence handling defined?','Delayed detection and response.','Maintain response procedures, protected logs and jurisdiction specific notification workflows.'],
   ['C10','cyber','Resilience and physical infrastructure','Are server rooms, backups, recovery objectives and critical dependencies protected and reviewed?','Data loss and prolonged outages.','Maintain isolated or immutable backups where appropriate; arrange authorized restore testing and physical protection.']
 ];
+if (FROM_COMMERCIAL) SEC.forEach(function(r){ if (r[0] === 'P07') { r[2] = 'Inventory and asset control'; r[3] = 'Are receiving, shipping, stored equipment and inventory discrepancies reviewed using documented procedures?'; r[4] = 'Theft, fraud and erroneous accusations.'; } });
 var DOMAINS = { phys:'Physical security and safety', cyber:'Cybersecurity and privacy' };
 var RESP = [['yes','Yes, evidenced'],['partial','Partially'],['no','No'],['unsure','Unsure'],['na','Not applicable']];
 var QUICK_IDS = ['P01','P03','P04','P05','P07','P09','P10','C02','C03','C04'];
@@ -334,7 +342,7 @@ var presetInd = INDUSTRIES.filter(function(i){ return i[0] === indKey; })[0];
 if (presetInd) answers.industries = [presetInd[1]];
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function track(ev, data){ if (window.dataLayer) window.dataLayer.push(Object.assign({ event: ev }, data || {})); }
+function track(ev, data){ if (window.dataLayer) window.dataLayer.push(Object.assign({ event: ev }, FROM_COMMERCIAL ? { program:'commercial' } : {}, data || {})); }
 function focusTop(){ app.focus({ preventScroll:true }); window.scrollTo({ top:0, behavior:'auto' }); }
 
 document.getElementById('notice').innerHTML = (S && S.kind === 'readiness')
