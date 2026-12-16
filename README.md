@@ -1,13 +1,15 @@
 # i3 integrator landing page: 2027 growth redesign (Nov 28 2026), brand-kit rebuild (Nov 30 2026)
 
-> **Dec 14 2026: this folder is now the commercial page only** (58 files, under GitHub's 100-file upload limit).
+> **Dec 14 2026: this folder is now the commercial page only** (63 files since the Dec 15 hero, under GitHub's 100-file upload limit).
 > The retail page (`index.html`), its clips, customer logos and unused files were removed from here. A full copy of the
 > folder as it was before, retail page included, is in `../i3-integrator-landing-retail-archive/`. The retail sections
 > below describe that archived page.
 >
 > **The commercial page is now `index.html`** (renamed from `commercial.html` on Dec 14), so it opens at the site's main
-> address. `survey.html` and `brief.html` link back to it. To rebuild it, run the assembler with the archived retail
-> `index.html` as the source and this folder's `index.html` as the output.
+> address. `survey.html` and `brief.html` link back to it.
+>
+> **Dec 15 2026: new hero.** See "Hero" under the commercial page below. **Edit `index.html` by hand from now on. Do not run
+> the old assembler:** it would put the old hero back. The page as it was before is in `../i3-integrator-landing-old-hero/`.
 
 This is the landing page for security, POS, network and managed service integrators. It was rebuilt
 from Andrew's brief, *Integrator landing page: 2027 growth strategy* (call with Andrew Ezechiels,
@@ -138,9 +140,9 @@ to the retail page. Every camera view shows an office, warehouse, building entra
 
 | # | Section | Anchor | Notes |
 |---|---|---|---|
-| 1 | Hero | `#top` | Same headline and commercial lede. The camera wall shows four commercial cameras: a side entrance (talk-down clip), a back door (blocked exit still), a warehouse (unusual route still) and a parking lot at night (clip). Two tiles are stills, so the wall code only loops tiles that hold a video. |
+| 1 | Hero | `#top` | Same headline, commercial lede and readiness button. Since Dec 15: i3 talk-down footage drawn in dots on the left, the partner team form on the right, then four proof numbers. See "Hero" below. |
 | 2 | Property scale | `#reality` | Tabs for One property, Multiple properties and A portfolio, taken from the Basic, Midsize and Enterprise decks. Each tab has the deck's challenge line, four products to lead with, and a rollout grid (labelled as an illustration) that lights one pilot dot pink and then the rollout blue: 1 to 12 areas, 1 to 30 sites, 1 to 120 properties. |
-| 3 | Signal routing | `#signals` | The deck's five data layers (video, access, alarm, IoT, operational data) run through the intelligence layer (See, Understand, Alert, Act) to Alert Center's four responses (Team, SOC, Monitoring, Escalation). Five example events play once when the section is first on screen and end on the monitoring-center example. Visitors can pick an event themselves. Labelled as an illustration. |
+| 3 | Signal routing | `#signals` | The deck's five data layers (video, access, alarm, IoT, operational data) run through the intelligence layer (See, Understand, Alert, Act) to Alert Center's four responses (Team, Operations center, Monitoring, Escalation). Five example events play once when the section is first on screen and end on the monitoring-center example. Visitors can pick an event themselves. Labelled as an illustration. |
 | 4 | Seven ways to create value | `#solutions` | The deck's seven value areas as tabs, with products from the deck. Media comes from deck camera views and screenshots and from photos on i3international.com. On phones the tabs scroll sideways: the chosen tab slides to the middle, and an edge fades only on the side that has more tabs. |
 | 5 | Integrator videos | `#integrators` | The same two ISC West interviews. The two "coming soon" slots are commercial topics. |
 | 6 | Revenue calculator | `#revenue` | Properties × adoption × monthly revenue per property. Defaults: 40 × 100% × $75 = $36,000 a year. |
@@ -152,12 +154,60 @@ to the retail page. Every camera view shows an office, warehouse, building entra
 - **Readiness links** open `survey.html?s=ai&ind=commercial&from=commercial`, which pre-ticks the commercial industry. The security check links add `&from=commercial` too.
 - **`from=commercial` in `survey.html`:** the logo, "Back to the integrator page" and the revenue-calculator tip link to the commercial page (`index.html` since Dec 14; the survey in this folder now does this by default); question P07 reads "Inventory and asset control" (receiving, shipping, stored equipment) instead of "Retail loss and inventory"; survey events carry `program:'commercial'`. Without the parameter the survey behaves exactly as before, so the retail page is unaffected.
 - **Tracking:** every `dataLayer` event on this page carries `program:'commercial'`, so one GTM setup serves both pages. New events: `scale_select`, `solution_select`, `signal_route` and `program_switch` (sent by `index.html` when a visitor clicks through to this page; this page has no link back).
+### Hero (Dec 15 2026)
+
+Built from the finished Platform Shoppers hero (`../platform-shoppers-landing/`), reusing its `HeroScene.js`, CSS and start-up code.
+A real camera view is drawn in i3-blue dots, and the area i3 is watching is clear color video inside white corner marks.
+Dots near the mouse warm from blue to violet and pink.
+
+**Footage.** The Audio Talk-down video in the Enterprise commercial deck (Canva design DAHYGBuNulQ, page 18), 69.4 to 76.2 seconds
+into that page. i3's own demo video, outside a commercial building, nothing retail in view. It plays 1.15 times faster than the
+source and loops after 5.4 seconds, with a short blend while the person is out of frame. The parts that never move are held steady
+to remove compression flicker.
+
+**Blurred in the video file itself:** the car's plate and badge, and the person's head (cap logo and face). The camera's clock is cropped out.
+
+**Every line on the white card can be seen in the footage:**
+
+| Card line | Where it shows |
+|---|---|
+| Person in alarm zone | The person, boxed in blue by i3, inside the red zone outline |
+| Zone: Area 1 | The red "Area 1" label at the bottom right of the picture |
+| Status: Alarm | The red "Alarm" label on the driveway |
+| Audio talk-down playing | The audio waveform at the top right; the deck page is titled Audio Talk-down |
+
+**Files**
+
+| File | What it is |
+|---|---|
+| `assets/media/hero-talkdown.mp4` | The loop: 1440 x 724, 20 frames a second, no sound, 198 KB |
+| `assets/media/hero-talkdown.webp` | Its first frame, used as the still |
+| `assets/js/HeroScene.js` | Draws the scene. `RATIO`, `LOOK` and `LOOK_PHONE` at the top say where the clear window sits. The dot colors and the brightness curve appear twice, in the shader and in `paint()`: change both |
+| `assets/js/hero-embed.js` | The clip and still as text, used when the page is opened straight from a folder. If the clip or still changes, make this file again from the new ones |
+
+**How it behaves**
+- The scene starts after the page has loaded, so the headline stays the largest contentful paint (LCP).
+- Reduced motion, data saver and computers without a graphics chip get a still, with no pause button and no video download.
+- The header turns solid just before the headline would slide under it.
+- A small `first` class holds the parts below the first screen until the page has been read, so the headline paints sooner on slow processors. It is added just above the style block and removed just above the scripts. Keep both lines or remove both.
+
+**Form card.** The old hero had no form. The card is a second copy of the partner team form in `#contact`: same copy, fields and request
+options, same `contact_submit` event plus `placement:'hero'` so the two can be told apart. One function (`bindForm`) runs both, and both
+use the same HubSpot form ID once it is set. "Speak with our partner team" under the hero button now jumps to this card.
+
+**Proof numbers** repeat figures already in the Why i3 section: 3,000+ sites, 140K IP cameras, 35+ years founder-owned, SOC 2 Type 2.
+
+**Not used by the page any more:** `cm-side-entrance.mp4`, `cm-parking-lot.mp4` and `.jpg`, and `cm-warehouse.webp` with its note.
+They can be deleted. Keep `cm-side-entrance.jpg`: it is the picture shown when the link is shared.
+
+### Media and tracking
+
 - **Media used by this page** (all in `assets/media/`; each `.json` sidecar or embedded image note records where the file came from):
-  - Hero clips, cut from the Enterprise deck's own videos (Canva design DAHYGBuNulQ), 960×540, 30 fps, no audio:
+  - Hero clip: see "Hero" above. The old hero's clips, cut from the same deck (Canva design DAHYGBuNulQ), 960×540, 30 fps, no audio:
     - `cm-side-entrance.mp4` + `.jpg` (10 s, 591 KB): the Audio Talk-down video. A person crosses the zone, the alarm shows and the talk-down plays.
     - `cm-parking-lot.mp4` + `.jpg` (4.9 s, 96 KB): the camera view only from the Alarms & Search recording, without the camera list, address bar or site name.
-  - Deck crops: `deck-talkdown.webp` (One property), `deck-alarms-search.webp` (Multiple properties; cropped to the app view only, because the deck screenshot showed a browser address bar with a customer account key), `deck-trajectory.webp` (Operations), `deck-search-zoom.webp` (Asset protection), `deck-loitering.webp` (Response) and `cm-warehouse.webp` (hero, the centre of the trajectory fisheye).
-  - Photos and screens from i3international.com: `still-commercial-cms.webp` (A portfolio), `still-industrial-blocked-exit.webp` (hero + Safety), `site-soc-operator.webp` (Security), `site-alert-phone.webp` (Alert + monitoring) and `site-evt.webp` (Data + privacy: the CMS encrypted video transfer screen with office and parking-lot cameras).
+  - Deck crops: `deck-talkdown.webp` (One property), `deck-alarms-search.webp` (Multiple properties; cropped to the app view only, because the deck screenshot showed a browser address bar with a customer account key), `deck-trajectory.webp` (Operations), `deck-search-zoom.webp` (Asset protection), `deck-loitering.webp` (Response) and `cm-warehouse.webp` (old hero, the centre of the trajectory fisheye).
+  - Photos and screens from i3international.com: `still-commercial-cms.webp` (A portfolio), `still-industrial-blocked-exit.webp` (Safety), `site-soc-operator.webp` (Security), `site-alert-phone.webp` (Alert + monitoring) and `site-evt.webp` (Data + privacy: the CMS encrypted video transfer screen with office and parking-lot cameras).
 - **Retail media this page no longer uses** (the retail page still uses them, so keep the files): `clip-people-count`, `clip-fall`, `clip-loitering`, `ind-loitering`, `clip-blocked-exit`, `deck-alert-center.webp` and `deck-incident.webp`.
 - **Retail page changes:** the Commercial industry tab and the footer link to this page. Nothing else on `index.html` changed. This page does not link back to the retail page.
 - **Left out of the deck on purpose:**
