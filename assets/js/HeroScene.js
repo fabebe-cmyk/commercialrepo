@@ -7,8 +7,9 @@
 
    Copied from platform-shoppers-landing/assets/js/HeroScene.js (Dec 15
    2026). Changed here: RATIO, LOOK, LOOK_PHONE, the brightness curve
-   (this footage is daylight) and where the window sits (left, with the
-   event card on its right).
+   (this footage is daylight) and where the window sits (right half of the
+   hero, with the event card over its lower right corner; the form that
+   used to be there moved to the bottom of the page on Dec 16 2026).
 
    One WebGL canvas draws all of it, for two reasons:
    1. Speed scores. A <video> or poster this size would become the
@@ -24,7 +25,7 @@
    copy in hero-embed.js is used. If that fails too, .hero.nogl hides the
    scene and the rest of the hero is unaffected.
 
-   Use: HeroScene({hero, canvas, scene, seen, evt, card, poster, video, embed, still}) */
+   Use: HeroScene({hero, canvas, scene, seen, evt, poster, video, embed, still}) */
 
 (function () {
   "use strict";
@@ -167,19 +168,20 @@
     }
 
     function layout() {
-      var hb = hero.getBoundingClientRect(), sb = scene.getBoundingClientRect(), cb = o.card.getBoundingClientRect();
+      var hb = hero.getBoundingClientRect(), sb = scene.getBoundingClientRect();
       W = hb.width; H = hb.height;
       D = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELS / (W * H)));
       canvas.width = Math.round(W * D); canvas.height = Math.round(H * D);
       if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
-      var beside = cb.left > sb.left + sb.width * 0.6;
+      var beside = sb.left - hb.left > W * 0.4;
       var look = beside ? LOOK : LOOK_PHONE;
       if (beside) {
-        /* beside the form: the window ends just short of the event card, which sits at the
-           right of the scene, and the picture runs on behind both cards */
-        foot.h = sb.height * 1.1; foot.w = foot.h * RATIO;
-        foot.x = sb.right - hb.left - evt.offsetWidth - 26 - (look.x + look.w / 2) * foot.w; foot.y = sb.top - hb.top - sb.height * 0.05;
-        home.w = look.w * foot.w;
+        /* beside the headline: the window starts at the left of the scene, the event card covers
+           its lower right corner, and the picture runs on to the edge of the screen */
+        home.w = Math.min(sb.width - evt.offsetWidth + 96, (sb.height - 14) * look.w * RATIO / look.h);
+        foot.w = home.w / look.w; foot.h = foot.w / RATIO;
+        foot.x = sb.left - hb.left + 7 + home.w / 2 - look.x * foot.w;
+        foot.y = sb.top - hb.top + 7 - (look.y - look.h / 2) * foot.h;
       } else {
         /* stacked, the window fills the column and the event card hangs off its lower edge */
         home.w = Math.min(sb.width - 14, (sb.height - 112) * look.w * RATIO / look.h);
@@ -305,8 +307,7 @@
         var b = hero.getBoundingClientRect();
         mouse.tx = e.clientX - b.left; mouse.ty = e.clientY - b.top;
         if (mouse.on < 0.02) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
-        /* no heat while someone is filling in the form */
-        mouse.goal = o.card.contains(e.target) ? 0 : 1;
+        mouse.goal = 1;
         run();
       }, { passive: true });
       hero.addEventListener("pointerleave", function () { mouse.goal = 0; run(); });

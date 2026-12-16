@@ -1,6 +1,6 @@
 # i3 integrator landing page: 2027 growth redesign (Nov 28 2026), brand-kit rebuild (Nov 30 2026)
 
-> **Dec 14 2026: this folder is now the commercial page only** (63 files since the Dec 15 hero, under GitHub's 100-file upload limit).
+> **Dec 14 2026: this folder is now the commercial page only** (58 files since Dec 16, under GitHub's 100-file upload limit).
 > The retail page (`index.html`), its clips, customer logos and unused files were removed from here. A full copy of the
 > folder as it was before, retail page included, is in `../i3-integrator-landing-retail-archive/`. The retail sections
 > below describe that archived page.
@@ -10,6 +10,10 @@
 >
 > **Dec 15 2026: new hero.** See "Hero" under the commercial page below. **Edit `index.html` by hand from now on. Do not run
 > the old assembler:** it would put the old hero back. The page as it was before is in `../i3-integrator-landing-old-hero/`.
+>
+> **Dec 16 2026: six sections, one action.** After the channel rep's review the page went from ten sections to five, then marketing
+> added the retail page's growth and Vision section back. Every section ends in "Get a demo", and the form sits at the very bottom. See "Commercial integrator page" below. The ten-section page is
+> `../i3-integrator-landing-old-hero/index-before-five-sections.html`.
 
 This is the landing page for security, POS, network and managed service integrators. It was rebuilt
 from Andrew's brief, *Integrator landing page: 2027 growth strategy* (call with Andrew Ezechiels,
@@ -63,7 +67,7 @@ nothing loops. If the GSAP CDN fails, the page is complete and static. anime.js 
 |---|---|---|---|
 | 1 | Hero + AI readiness assessment | `#top` | "Is Your Business AI Ready for 2027?" plus the dominant "Discover Your AI Readiness Score" button. "Speak with our partner team" is secondary. A four-camera wall of real i3 footage, with four illustrative alerts (Retail, Commercial, Industrial, Banking). |
 | 2 | Recurring revenue calculator | `#revenue` | Sites × adoption rate × monthly revenue × 12 = annual **gross** recurring revenue, in USD. Defaults: 50 × 100% × $40 → $24,000 a year, $72,000 over three years. The formula is shown under the result. |
-| 3 | Business growth + Vision | `#growth` | A one-line "price decides" lead-in (the old problem section, shortened), then four benefit cards. Each card separates **Available now** from **In development** (Vision). |
+| 3 | Business growth | `#growth` | A one-line "price decides" lead-in (the old problem section, shortened), then four benefit cards. Each card separates **Available now** from **In development**. |
 | 4 | Industries | `#industries` | Five tabs, in this order: Retail (open by default), Education, Industrial, Banking, Commercial. Each tab has its own applications, i3 solutions, approved logos and a readiness button that pre-ticks that industry. |
 | 5 | Integrator videos | `#integrators` | The LVC Companies and ITS interviews from ISC West (published Nov 30 at marketing's call), then two "coming soon" slots for the remaining brief topics. |
 | 6 | End user videos + verified results | `#results` | A second four-card gallery, then the three published customer results and three quotes, merged here from the old Customers section. |
@@ -98,7 +102,7 @@ Both galleries are built from `VIDEOS` in the `index.html` script. Integrator ca
 large players; the rest show as "Interview coming soon". End-user interviews show as a single line
 (`#vg-enduser`) until footage arrives; render them like the integrator cards when it does.
 
-The two ISC West interviews (6:19 and 3:29) are longer than the brief's 60 to 120 second target and
+The two ISC West interviews (LVC 3:29, ITS 6:19) are longer than the brief's 60 to 120 second target and
 have captions burned in. The ITS interview uses the words "facial recognition"; that is the
 speaker's own wording.
 
@@ -131,29 +135,43 @@ top of the easter egg block in the script (`EGG`, `EGG_WINDOW`, `EGG_PLAY`, `EGG
 This page sells the same partner program to integrators whose customers run offices, warehouses,
 multi-tenant buildings and property portfolios. It shares the retail page's look, headline, readiness
 assessment, partner form, fonts, interviews and easter egg. The messaging comes from marketing's three
-Canva decks, *i3 Vision Commercial* (Basic, Midsize and Enterprise). Retail examples in the deck copy
+commercial Canva decks (Basic, Midsize and Enterprise). Retail examples in the deck copy
 were rewritten rather than copied, and the deck's retail customer stories and logos are left out.
 Facts from the deck's "i3 at a glance" slide stand in for them.
 
 **Commercial only (Dec 11, marketing's call):** the page has no retail footage, retail wording or links
 to the retail page. Every camera view shows an office, warehouse, building entrance or parking lot.
 
-| # | Section | Anchor | Notes |
-|---|---|---|---|
-| 1 | Hero | `#top` | Same headline, commercial lede and readiness button. Since Dec 15: i3 talk-down footage drawn in dots on the left, the partner team form on the right, then four proof numbers. See "Hero" below. |
-| 2 | Property scale | `#reality` | Tabs for One property, Multiple properties and A portfolio, taken from the Basic, Midsize and Enterprise decks. Each tab has the deck's challenge line, four products to lead with, and a rollout grid (labelled as an illustration) that lights one pilot dot pink and then the rollout blue: 1 to 12 areas, 1 to 30 sites, 1 to 120 properties. |
-| 3 | Signal routing | `#signals` | The deck's five data layers (video, access, alarm, IoT, operational data) run through the intelligence layer (See, Understand, Alert, Act) to Alert Center's four responses (Team, Operations center, Monitoring, Escalation). Five example events play once when the section is first on screen and end on the monitoring-center example. Visitors can pick an event themselves. Labelled as an illustration. |
-| 4 | Seven ways to create value | `#solutions` | The deck's seven value areas as tabs, with products from the deck. Media comes from deck camera views and screenshots and from photos on i3international.com. On phones the tabs scroll sideways: the chosen tab slides to the middle, and an edge fades only on the side that has more tabs. |
-| 5 | Integrator videos | `#integrators` | The same two ISC West interviews. The two "coming soon" slots are commercial topics. |
-| 6 | Revenue calculator | `#revenue` | Properties × adoption × monthly revenue per property. Defaults: 40 × 100% × $75 = $36,000 a year. |
-| 7 | Pilot | `#pilot` | The deck's Select, Connect, Measure, Scale steps, then two cards: flexible payment (from the deck) and how i3 backs a pilot. |
-| 8 | Why i3 | `#partner` | Technology, People, Support, using the "i3 at a glance" facts. |
-| 9 | Resources + FAQ | `#resources` | Same tools as retail. The FAQ covers existing cameras and access control, monitoring-center alerts and commercial pilots. |
-| 10 | Final assessment + form | `#contact` | Same form and options as retail, so HubSpot needs no new option. |
+### Six sections (Dec 16 2026)
 
-- **Readiness links** open `survey.html?s=ai&ind=commercial&from=commercial`, which pre-ticks the commercial industry. The security check links add `&from=commercial` too.
-- **`from=commercial` in `survey.html`:** the logo, "Back to the integrator page" and the revenue-calculator tip link to the commercial page (`index.html` since Dec 14; the survey in this folder now does this by default); question P07 reads "Inventory and asset control" (receiving, shipping, stored equipment) instead of "Retail loss and inventory"; survey events carry `program:'commercial'`. Without the parameter the survey behaves exactly as before, so the retail page is unaffected.
-- **Tracking:** every `dataLayer` event on this page carries `program:'commercial'`, so one GTM setup serves both pages. New events: `scale_select`, `solution_select`, `signal_route` and `program_switch` (sent by `index.html` when a visitor clicks through to this page; this page has no link back).
+| # | Section | Anchor | Its "AI ready for 2027?" line | Notes |
+|---|---|---|---|---|
+| 1 | Hero | `#top` | Is Your Business AI Ready for 2027? | "Get a demo" is the button. The AI readiness score is a quiet second link. See "Hero" below. |
+| 2 | Your customers have the systems. Not the connections. | `#reality` | Is your customer's building / Are all their sites / Is the whole portfolio AI ready for 2027? | Tabs for One property, Multiple properties and A portfolio. Each has its own line and button. The rollout grids are labelled as illustrations: 1 to 12 areas, 1 to 30 sites, 1 to 120 properties. |
+| 3 | Hear from integrators growing with i3 | `#integrators` | They're growing with i3. Is your business AI ready for 2027? | LVC Companies (3:29) and ITS (6:19), filmed at ISC West. The "coming soon" cards are gone. |
+| 4 | Get paid after the install | `#revenue` | Is your business AI ready to earn this in 2027? | The calculator. Defaults: 40 x 100% x $75 = $36,000 a year. |
+| 5 | A growth partner, not just a manufacturer. | `#growth` | Is your sales team AI ready for 2027? | The retail page's Vision section: the same four animated cards, each separating **Available now** from **In development**, and the "About Vision" note. The examples were made commercial (office portfolio, business park, distribution center). Left out: the 77% tariff statistic above it. On phones the cards swipe sideways, so the page stays short. |
+| 6 | Prove it on one building. Then scale. | `#pilot` | Is your business AI ready for 2027? | Select, Connect, Measure, Scale, then the form (`#contact`, card `#demo`). |
+
+**Cut on Dec 16:** signal routing, Seven ways to create value, Why partner with i3, Resources + FAQ (and its structured data),
+the payment card and footnotes 1 and 2. The footer keeps the partner program, brochure, readiness score, self-assessment and phone numbers. The two workbooks
+are still linked from `survey.html`. `brief.html` opens only after someone picks "Get the integrator trend brief" in the form.
+
+**How "Get a demo" works**
+- Any link with `href="#contact"` and a `data-demo="place"` name runs down to the form in about 0.8 seconds. Scrolling, touching or pressing a key stops the trip. The Back button returns to where the visitor was.
+- With a mouse, the cursor lands in First name. On phones the keyboard stays closed until the visitor taps a field.
+- With reduced motion turned on, it jumps there at once.
+- On phones a "Get a demo" button stays at the bottom of the screen and hides while another demo button or the form is in view.
+- "Request a demo" is already chosen in the form. The other three requests are still in the list.
+
+**Tracking.** Every event carries `program:'commercial'`.
+- `demo_click` with `placement`: nav, menu, hero, one property, multiple properties, portfolio, videos, calculator, growth, footer, sticky.
+- `contact_submit` with `request` and `cta`. `cta` is the last demo button pressed, so a lead can be traced to the section that won it.
+- `scale_select` (property tabs), `readiness_click`, `calculator_use`, `video_play`, `click_to_call`.
+- No longer sent: `contact_click`, `solution_select`, `signal_route`, and `placement:'hero'` on `contact_submit`.
+
+**Readiness links** open `survey.html?s=ai&ind=commercial&from=commercial`, which pre-ticks the commercial industry. The security check links add `&from=commercial` too.
+
 ### Hero (Dec 15 2026)
 
 Built from the finished Platform Shoppers hero (`../platform-shoppers-landing/`), reusing its `HeroScene.js`, CSS and start-up code.
@@ -182,32 +200,31 @@ to remove compression flicker.
 |---|---|
 | `assets/media/hero-talkdown.mp4` | The loop: 1440 x 724, 20 frames a second, no sound, 198 KB |
 | `assets/media/hero-talkdown.webp` | Its first frame, used as the still |
-| `assets/js/HeroScene.js` | Draws the scene. `RATIO`, `LOOK` and `LOOK_PHONE` at the top say where the clear window sits. The dot colors and the brightness curve appear twice, in the shader and in `paint()`: change both |
+| `assets/js/HeroScene.js` | Draws the scene. `RATIO`, `LOOK` and `LOOK_PHONE` at the top say where the clear window sits. Beside the copy, the window starts at the left of the scene and the card covers its lower right corner. The dot colors and the brightness curve appear twice, in the shader and in `paint()`: change both |
 | `assets/js/hero-embed.js` | The clip and still as text, used when the page is opened straight from a folder. If the clip or still changes, make this file again from the new ones |
 
 **How it behaves**
 - The scene starts after the page has loaded, so the headline stays the largest contentful paint (LCP).
 - Reduced motion, data saver and computers without a graphics chip get a still, with no pause button and no video download.
 - The header turns solid just before the headline would slide under it.
-- A small `first` class holds the parts below the first screen until the page has been read, so the headline paints sooner on slow processors. It is added just above the style block and removed just above the scripts. Keep both lines or remove both.
+- The headline is drawn before anything else is worked out. A small `first` class holds the parts below the first screen, and `afterPaint()` at the end of the page releases them, then starts the scripts, once the first frame is on screen. Keep all three or remove all three.
 
-**Form card.** The old hero had no form. The card is a second copy of the partner team form in `#contact`: same copy, fields and request
-options, same `contact_submit` event plus `placement:'hero'` so the two can be told apart. One function (`bindForm`) runs both, and both
-use the same HubSpot form ID once it is set. "Speak with our partner team" under the hero button now jumps to this card.
+**Form card.** Removed from the hero on Dec 16. There is one form on the page, at the bottom.
 
-**Proof numbers** repeat figures already in the Why i3 section: 3,000+ sites, 140K IP cameras, 35+ years founder-owned, SOC 2 Type 2.
+**Proof numbers:** 3,000+ sites, 140K IP cameras, 35+ years founder-owned, SOC 2 Type 2. They come from the deck's "i3 at a glance" slide.
 
-**Not used by the page any more:** `cm-side-entrance.mp4`, `cm-parking-lot.mp4` and `.jpg`, and `cm-warehouse.webp` with its note.
-They can be deleted. Keep `cm-side-entrance.jpg`: it is the picture shown when the link is shared.
+**Removed on Dec 16 (old hero only):** `cm-side-entrance.mp4`, `cm-parking-lot.mp4` and `.jpg`, and `cm-warehouse.webp` with its note.
+Copies are in `../i3-integrator-landing-retail-archive/assets/media/`. Keep `cm-side-entrance.jpg`: it is the picture shown when the link is shared.
 
 ### Media and tracking
 
 - **Media used by this page** (all in `assets/media/`; each `.json` sidecar or embedded image note records where the file came from):
-  - Hero clip: see "Hero" above. The old hero's clips, cut from the same deck (Canva design DAHYGBuNulQ), 960×540, 30 fps, no audio:
+  - Hero clip: see "Hero" above. The old hero's clips (removed Dec 16 except `cm-side-entrance.jpg`), cut from the same deck (Canva design DAHYGBuNulQ), 960×540, 30 fps, no audio:
     - `cm-side-entrance.mp4` + `.jpg` (10 s, 591 KB): the Audio Talk-down video. A person crosses the zone, the alarm shows and the talk-down plays.
     - `cm-parking-lot.mp4` + `.jpg` (4.9 s, 96 KB): the camera view only from the Alarms & Search recording, without the camera list, address bar or site name.
-  - Deck crops: `deck-talkdown.webp` (One property), `deck-alarms-search.webp` (Multiple properties; cropped to the app view only, because the deck screenshot showed a browser address bar with a customer account key), `deck-trajectory.webp` (Operations), `deck-search-zoom.webp` (Asset protection), `deck-loitering.webp` (Response) and `cm-warehouse.webp` (old hero, the centre of the trajectory fisheye).
-  - Photos and screens from i3international.com: `still-commercial-cms.webp` (A portfolio), `still-industrial-blocked-exit.webp` (Safety), `site-soc-operator.webp` (Security), `site-alert-phone.webp` (Alert + monitoring) and `site-evt.webp` (Data + privacy: the CMS encrypted video transfer screen with office and parking-lot cameras).
+  - Deck crops: `deck-talkdown.webp` (One property) and `deck-alarms-search.webp` (Multiple properties; cropped to the app view only, because the deck screenshot showed a browser address bar with a customer account key).
+  - From i3international.com: `still-commercial-cms.webp` (A portfolio).
+- **No longer shown since Dec 16** (still in the folder, about 790 KB): `deck-trajectory`, `deck-search-zoom`, `deck-loitering`, `still-industrial-blocked-exit`, `site-soc-operator`, `site-alert-phone`, `site-evt` and `i3-team` in `assets/media/`, plus the three badges and four tone icons in `assets/brand/`.
 - **Retail media this page no longer uses** (the retail page still uses them, so keep the files): `clip-people-count`, `clip-fall`, `clip-loitering`, `ind-loitering`, `clip-blocked-exit`, `deck-alert-center.webp` and `deck-incident.webp`.
 - **Retail page changes:** the Commercial industry tab and the footer link to this page. Nothing else on `index.html` changed. This page does not link back to the retail page.
 - **Left out of the deck on purpose:**
@@ -240,7 +257,7 @@ It follows brief section 10: eight questions, about 3 minutes, opening straight 
 
 Levels are 0–39 *Getting started*, 40–69 *Building momentum* and 70–100 *Ready to lead*.
 
-**Results:** the score out of 100, the five category bars, and two or three recommendations. The recommendations target the weakest categories (under 75), plus the category matching the stated barrier. Each one points to i3 support that exists today; Vision items are tagged *In development*. Visitors can print their results, change their answers (the contact form isn't shown again, and the updated scores are resubmitted) or start over.
+**Results:** the score out of 100, the five category bars, and two or three recommendations. The recommendations target the weakest categories (under 75), plus the category matching the stated barrier. Each one points to i3 support that exists today; items not released yet are tagged *In development*. Visitors can print their results, change their answers (the contact form isn't shown again, and the updated scores are resubmitted) or start over.
 
 **Pre-ticked industry:** `survey.html?s=ai&ind=commercial|banking|retail|education|industrial`
 pre-ticks question 1, and the industry tabs use these links. Old `?s=ai-retail`,
@@ -319,7 +336,7 @@ is connected.
 5. **Tag manager:** `CONFIG.gtmId` is empty on both pages, and nothing loads until it's set and
    approved. These events are pushed to `dataLayer`:
    - `readiness_click`, with the placement (hero, nav, sticky, industry tab and so on)
-   - `contact_click`, `click_to_call`, `calculator_use`, `industry_select`, `video_play`, `contact_submit`
+   - `demo_click`, `click_to_call`, `calculator_use`, `industry_select`, `video_play`, `contact_submit`
    - `readiness_start`, `readiness_submit`, `growth_plan_request`
    - `easter_egg_play`, `easter_egg_stop` (the arrow-key song)
 
@@ -330,7 +347,7 @@ is connected.
 - [ ] Customer headshots for the three quotes (Fred Brewster, Rochelle Schamehorn, Corey Freeman), with permission.
 - [ ] Confirm the i3 demo clips and stills taken from i3international.com are cleared for this page (they are i3's own marketing media).
 - [ ] Approved logos for **commercial** and **banking**; confirm which segment the **YMCA** logo belongs to.
-- [ ] Andrew, Ray and Hing: validate Vision before any wording changes from "In development".
+- [ ] Andrew, Ray and Hing: validate unreleased items before any wording changes from "In development".
 - [ ] Andrew: approve the five assessment questions, the answer scales and the level thresholds. Pilot with a few integrators to confirm the 3-minute claim.
 - [ ] Calculator currency (USD) and assumptions.
 - [ ] Ray and Hing: HubSpot sandbox tests for deduplication, attribution and task assignment.
@@ -354,7 +371,7 @@ is connected.
 - **Market numbers:**
   - SIA Security Market Index, May to June 2026 (77% negative impact)
   - Security Sales & Integration's 2023 recurring revenue survey (~40% recurring)
-- **Vision:** described only as "in development". No features are promised as available, and no Vision internals appear on the page.
+- **Vision:** named in the growth section and in the readiness results in `survey.html`, always marked "In development" and not yet available (marketing's decision, Dec 16). No feature is promised as available.
 - **Banking tab:** lists the brief's illustrative applications and existing i3 products (Loitering Detection, Alarms & Search, CMS and Alert Center). It doesn't claim banking customers or bank-specific products.
 - **Hero alerts:** illustrative text over real i3 demo footage, labelled in a caption and in the footnotes.
 - **Growth-card scenes:** illustrations, each tagged "Illustration". The prospect names in the radar are generic ("Regional grocer"), not real accounts.
